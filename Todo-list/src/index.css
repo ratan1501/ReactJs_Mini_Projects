@@ -1,0 +1,563 @@
+/* =========================================================
+   GOOGLE FONT
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+
+/* =========================================================
+   CSS VARIABLES
+========================================================= */
+
+:root {
+
+  /* =========================================================
+     WARM COLOR PALETTE
+  ========================================================= */
+
+  --bg-color: #fbf6f0;          /* warm cream background */
+  --card-bg: #ffffff;
+
+  --primary: #e07a5f;           /* warm coral */
+  --primary-hover: #d86a4d;
+
+  --text-primary: #2b2b2b;      /* soft charcoal */
+  --text-secondary: #7a6f66;    /* warm gray-brown */
+
+  --border-color: #eadfd6;      /* warm beige border */
+
+  --success: #2f9e6d;           /* muted green */
+  --warning: #d97706;           /* amber */
+  --danger: #e63946;            /* warm red */
+
+  --icon-color: #8b7d72;
+
+  /* =========================================================
+     SHADOWS (warmer tint)
+  ========================================================= */
+
+  --shadow-sm: 0 2px 10px rgba(43, 43, 43, 0.06);
+  --shadow-md: 0 12px 32px rgba(43, 43, 43, 0.10);
+
+  /* =========================================================
+     RADIUS
+  ========================================================= */
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* =========================================================
+     SPACING
+  ========================================================= */
+
+  --space-xs: 0.4rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* =========================================================
+     TRANSITIONS
+  ========================================================= */
+
+  --transition: all 0.25s ease;
+}
+
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+
+/* =========================================================
+   APP LAYOUT
+========================================================= */
+
+/* 
+  Recommended:
+  Wrap all components inside a parent container like:
+
+  <div className="app-container">
+      ...
+  </div>
+
+  This is the ONLY additional helper class recommended
+  for proper centered layout and responsive structure.
+*/
+
+.app-container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.mainheader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.mainheader h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+
+  margin-bottom: 0.75rem;
+}
+
+.mainheader h1 svg {
+  width: 38px;
+  height: 38px;
+  color: var(--primary);
+}
+
+.mainheader p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   TASK FORM
+========================================================= */
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1rem;
+  background: #fafafa;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  margin-bottom: 1.8rem;
+}
+
+.input-box form {
+  flex: 1;
+}
+
+.input-box input {
+  width: 100%;
+  height: 56px;
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+
+  padding: 0 1rem;
+
+  font-size: 1rem;
+  font-family: inherit;
+
+  background: white;
+  color: var(--text-primary);
+
+  transition: var(--transition);
+}
+
+.input-box input::placeholder {
+  color: #9ca3af;
+}
+
+.input-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 124, 255, 0.12);
+}
+
+.input-box button {
+  height: 56px;
+  padding: 0 1.5rem;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: var(--primary);
+  color: white;
+
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.input-box button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.input-box button:active {
+  transform: scale(0.98);
+}
+
+
+/* =========================================================
+   FILTER SECTION
+========================================================= */
+
+.filter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  background: #fafafa;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.filter button {
+  height: 60px;
+
+  border: none;
+  background: transparent;
+
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+  transition: var(--transition);
+
+  position: relative;
+}
+
+.filter button:hover {
+  background: rgba(79, 124, 255, 0.06);
+  color: var(--primary);
+}
+
+/* Active state example */
+.filter button.active {
+  background: rgba(79, 124, 255, 0.08);
+  color: var(--primary);
+}
+
+.filter button.active::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: var(--primary);
+}
+
+
+/* =========================================================
+   TASK SECTION
+========================================================= */
+
+.task {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+
+/* =========================================================
+   TASK LIST
+========================================================= */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-list label {
+  display: flex;
+  align-items: center;
+
+  min-height: 70px;
+  padding: 0 1.2rem;
+
+  border-bottom: 1px solid #f1f5f9;
+
+  font-size: 1rem;
+  font-weight: 500;
+
+  color: var(--text-primary);
+
+  transition: var(--transition);
+}
+
+.task-list label:hover {
+  background: #fafcff;
+}
+
+
+/* =========================================================
+   CHECKBOX
+========================================================= */
+
+.task-list input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+
+  margin: 1rem 1.2rem;
+
+  accent-color: var(--primary);
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   TASK ACTION ICONS
+========================================================= */
+
+.task-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+
+  padding: 1rem 1.2rem;
+}
+
+.task-icons svg {
+  width: 20px;
+  height: 20px;
+
+  color: var(--icon-color);
+
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.task-icons svg:hover {
+  transform: scale(1.08);
+}
+
+.task-icons svg:first-child:hover {
+  color: var(--primary);
+}
+
+.task-icons svg:last-child:hover {
+  color: var(--danger);
+}
+
+
+/* =========================================================
+   SUMMARY SECTION
+========================================================= */
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  flex-wrap: wrap;
+
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.summary > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.summary h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.summary h3:nth-child(1) {
+  color: var(--primary);
+}
+
+.summary h3:nth-child(2) {
+  color: var(--success);
+}
+
+.summary h3:nth-child(3) {
+  color: var(--warning);
+}
+
+
+/* =========================================================
+   CLEAR BUTTON
+========================================================= */
+
+.clear-btn button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  height: 50px;
+  padding: 0 1.25rem;
+
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+
+  background: rgba(239, 68, 68, 0.05);
+  color: var(--danger);
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.clear-btn button:hover {
+  background: var(--danger);
+  color: white;
+}
+
+
+/* =========================================================
+   EMPTY STATE (OPTIONAL)
+========================================================= */
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-secondary);
+}
+
+.empty-state h2 {
+  margin-bottom: 0.5rem;
+}
+
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 768px) {
+
+  body {
+    padding: 20px 14px;
+  }
+
+  .app-container {
+    padding: 1.5rem;
+  }
+
+  .mainheader h1 {
+    font-size: 2rem;
+  }
+
+  .input-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .input-box button {
+    width: 100%;
+  }
+
+  .summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .clear-btn button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+@media (max-width: 520px) {
+
+  .mainheader h1 {
+    font-size: 1.75rem;
+  }
+
+  .mainheader p {
+    font-size: 0.95rem;
+  }
+
+  .filter button {
+    font-size: 0.9rem;
+  }
+
+  .summary > div:first-child {
+    gap: 1rem;
+  }
+
+  .summary h3 {
+    font-size: 0.9rem;
+  }
+
+  .task-list label {
+    font-size: 0.95rem;
+    padding: 0 1rem;
+  }
+}
