@@ -1,23 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
+import TaskItem from "./TaskItem";
 
 const TaskForm = () => {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
 
-  const [task, settask] = useState("")
-
-  let AddTask = (e) => {
-    task = e.target.value
+  const handleTask = (e) => {
+    setTask(e.target.value);
     console.log(task);
-    
-  }
+  };
 
+  const addTask = () => {
+    if (task.trim === "") return;
+    setTasks([...tasks, task]);
+    setTask("");
+  };
 
   return (
     <div>
       <div className="input-box">
         <form>
-          <input type="text" onChange={AddTask} placeholder="What do you want to add 🤔" />
+          <input
+            type="text"
+            value={task}
+            onChange={handleTask}
+            placeholder="What do you want to add 🤔"
+          />
         </form>
-        <button>Add Task</button>
+        <button onChange={addTask}>Add Task</button>
+
+        <TaskItem task={task} /> 
       </div>
     </div>
   );

@@ -6,6 +6,6 @@ import Concept from './Concept.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-    <Concept />
+    {/* <Concept /> */}
   </StrictMode>,
 )

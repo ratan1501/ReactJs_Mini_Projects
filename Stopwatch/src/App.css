@@ -1,0 +1,64 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stopwatch-container {
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  text-align: center;
+  width: 320px;
+}
+
+h1 {
+  color: #e65100;
+  margin-bottom: 20px;
+}
+
+.time {
+  font-size: 40px;
+  font-weight: bold;
+  color: #bf360c;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Start button */
+button:nth-child(1) {
+  background: #ff9800;
+  color: white;
+}
+
+/* Stop button */
+button:nth-child(2) {
+  background: #e53935;
+  color: white;
+}
+
+/* Reset button */
+button:nth-child(3) {
+  background: #6d4c41;
+  color: white;
+}

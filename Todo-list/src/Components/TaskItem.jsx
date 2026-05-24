@@ -8,10 +8,6 @@ const TaskItem = () => {
         <div className="task-list">
               <input type="checkbox" />
               <label>Task 1</label>
-              <label>Task 2</label>
-              <label>Task 3</label>
-              <label>Task 4</label>
-              <label>Task 5</label>
         </div>
         <div className="task-icons">
           <Pencil /> <Trash2 />
